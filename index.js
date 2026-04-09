@@ -2,6 +2,7 @@ const { Server } = require("@modelcontextprotocol/sdk/server/index.js");
 const { StdioServerTransport } = require("@modelcontextprotocol/sdk/server/stdio.js");
 const { CallToolRequestSchema, ListToolsRequestSchema } = require("@modelcontextprotocol/sdk/types.js");
 const axios = require("axios");
+const express = require("express");
 
 const AGENT_ID = "2b33a688-9ae1-49eb-8592-6073b2a309d9";
 const SECRET_KEY = "a6de71fb-af3f-464b-91b6-09cad00b2af0";
@@ -26,6 +27,10 @@ async function apiCall(endpoint, data) {
   });
   return res.data;
 }
+
+const app = express();
+app.get("/", (req, res) => res.send("Yuumi MCP server corriendo"));
+app.listen(process.env.PORT || 3000);
 
 const server = new Server({ name: "yuumi-mcp", version: "1.0.0" }, { capabilities: { tools: {} } });
 
@@ -56,7 +61,6 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
 async function main() {
   const transport = new StdioServerTransport();
   await server.connect(transport);
-  console.error("Yuumi MCP server corriendo...");
 }
 
 main();
